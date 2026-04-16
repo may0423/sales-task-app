@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理画面 - 営業タスク管理</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div id="admin-app">
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="admin-header-left">
+        <a href="index.html" class="back-link">&larr; タスク管理に戻る</a>
+        <h1>管理画面</h1>
+        <p class="admin-subtitle">デフォルトタスクテンプレートの編集</p>
+      </div>
+      <div class="admin-header-right">
+        <button id="reset-btn" class="btn btn-secondary btn-sm">初期状態に戻す</button>
+        <button id="save-btn" class="btn btn-primary">保存する</button>
+      </div>
+    </header>
+
+    <!-- Save notification -->
+    <div id="save-toast" class="save-toast">保存しました</div>
+
+    <!-- Phase list -->
+    <main class="admin-main">
+      <div id="phase-list"></div>
+
+      <!-- Add new phase -->
+      <div class="add-phase-card">
+        <h3>フェーズを新規追加</h3>
+        <div class="add-phase-row">
+          <input type="text" id="new-phase-name" class="add-phase-input" placeholder="フェーズ名を入力（例：ヒアリング後）">
+          <button id="add-phase-btn" class="btn btn-primary">フェーズ追加</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

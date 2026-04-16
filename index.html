@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>営業タスク管理</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1>営業タスク管理</h1>
+      </div>
+      <button id="new-project-btn" class="btn btn-primary btn-full">
+        <span class="btn-icon">+</span> 新規作成
+      </button>
+      <div id="project-list"></div>
+      <div class="sidebar-footer">
+        <a href="admin.html" class="admin-link">&#9881; 管理画面</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <!-- Welcome View -->
+      <div id="welcome-view" class="view active">
+        <div class="welcome-card">
+          <div class="welcome-icon">&#128203;</div>
+          <h2>営業タスク管理アプリ</h2>
+          <p>商談後のタスクを漏れなく管理しましょう。<br>「新規作成」から顧客を登録してください。</p>
+        </div>
+      </div>
+
+      <!-- New Project Form -->
+      <div id="form-view" class="view">
+        <div class="form-card">
+          <h2>新規タスクセット作成</h2>
+          <div class="form-group">
+            <label for="customer-name">顧客名</label>
+            <input type="text" id="customer-name" placeholder="例：ABC株式会社" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="phase-select">フェーズ</label>
+            <select id="phase-select">
+              <option value="">-- フェーズを選択 --</option>
+            </select>
+          </div>
+          <div class="form-group" id="subsidy-group" style="display:none">
+            <label>助成金の使用</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="subsidy" value="あり"> 助成金使用あり
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="subsidy" value="なし" checked> 助成金使用なし
+              </label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="cancel-btn" class="btn btn-secondary">キャンセル</button>
+            <button id="create-btn" class="btn btn-primary">作成</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task View -->
+      <div id="task-view" class="view">
+        <div class="task-header">
+          <div class="task-header-info">
+            <h2 id="task-customer-name"></h2>
+            <span id="task-phase-badge" class="phase-badge"></span>
+          </div>
+          <button id="delete-project-btn" class="btn btn-danger btn-sm">この案件を削除</button>
+        </div>
+        <div class="progress-section">
+          <div class="progress-info">
+            <span>進捗</span>
+            <span id="progress-text">0 / 0</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div id="task-sections"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Celebration Overlay -->
+  <div id="celebration-overlay">
+    <div class="celebration-content">
+      <div class="celebration-emoji">&#127881;</div>
+      <h2>おめでとうございます！</h2>
+      <p>全タスク完了しました！<br>よくやった！お疲れ様でした！</p>
+      <button id="celebration-close-btn" class="btn btn-primary">閉じる</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

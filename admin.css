@@ -1,0 +1,421 @@
+/* ===== Admin Layout ===== */
+#admin-app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+/* ===== Admin Header ===== */
+.admin-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-header h1 {
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+.admin-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.admin-header-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.back-link {
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: none;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Save Toast ===== */
+.save-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--success);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-80px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.save-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ===== Phase Card ===== */
+.phase-card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.phase-card-header {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.phase-card-header:hover {
+  background: #f1f5f9;
+}
+
+.phase-card-arrow {
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  width: 20px;
+  text-align: center;
+}
+
+.phase-card.open .phase-card-arrow {
+  transform: rotate(90deg);
+}
+
+.phase-card-title {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.phase-card-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--border);
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+.phase-delete-btn {
+  padding: 4px 12px;
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  opacity: 0;
+}
+
+.phase-card-header:hover .phase-delete-btn {
+  opacity: 1;
+}
+
+.phase-delete-btn:hover {
+  background: #fef2f2;
+  border-color: var(--danger);
+}
+
+.phase-card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.phase-card.open .phase-card-body {
+  max-height: 3000px;
+}
+
+/* ===== Category Section ===== */
+.category-section {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.category-section:last-child {
+  border-bottom: none;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.category-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.category-delete-btn {
+  font-size: 11px;
+  color: var(--danger);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 2px 8px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: all 0.15s;
+}
+
+.category-section:hover .category-delete-btn {
+  opacity: 1;
+}
+
+.category-delete-btn:hover {
+  background: #fef2f2;
+}
+
+/* ===== Task Template Item ===== */
+.template-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  border-radius: var(--radius);
+}
+
+.template-task.dragging {
+  opacity: 0.4;
+}
+
+.template-task.drag-over {
+  border-top: 2px solid var(--primary);
+  padding-top: 4px;
+  margin-top: -4px;
+}
+
+.template-task-grip {
+  color: #cbd5e1;
+  font-size: 14px;
+  cursor: grab;
+  padding: 4px;
+  user-select: none;
+}
+
+.template-task-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+  background: #fff;
+}
+
+.template-task-input:focus {
+  border-color: var(--primary);
+}
+
+.template-task-remove {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 18px;
+  transition: all 0.15s;
+}
+
+.template-task-remove:hover {
+  background: #fef2f2;
+  color: var(--danger);
+}
+
+/* ===== Add Task / Category Row ===== */
+.add-template-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.add-template-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  background: transparent;
+  transition: border-color 0.15s;
+}
+
+.add-template-input:focus {
+  border-color: var(--primary);
+  border-style: solid;
+}
+
+.add-template-btn {
+  padding: 8px 14px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.add-template-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Add category row */
+.add-category-section {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.add-category-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-category-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  background: transparent;
+}
+
+.add-category-input:focus {
+  border-color: var(--primary);
+  border-style: solid;
+}
+
+/* ===== Add Phase Card ===== */
+.add-phase-card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.add-phase-card h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.add-phase-row {
+  display: flex;
+  gap: 10px;
+}
+
+.add-phase-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+}
+
+.add-phase-input:focus {
+  border-color: var(--primary);
+}
+
+/* ===== Confirm Dialog ===== */
+.confirm-dialog {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.confirm-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  max-width: 380px;
+  text-align: center;
+}
+
+.confirm-card p {
+  font-size: 15px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  #admin-app {
+    padding: 0 16px 40px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+  }
+
+  .admin-header-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .add-phase-row {
+    flex-direction: column;
+  }
+}
